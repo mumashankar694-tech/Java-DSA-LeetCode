@@ -1,12 +1,25 @@
 import java.util.*;
 class Solution {
-    public boolean containsDuplicate(int[] nums) {
-        Arrays.sort(nums);
-        for(int i=0; i<nums.length-1; i++){
-            if(nums[i]==nums[i+1] )
-            return true;
+//     public boolean containsDuplicate(int[] nums) {
+//         Arrays.sort(nums);
+//         for(int i=0; i<nums.length-1; i++){
+//             if(nums[i]==nums[i+1] )
+//             return true;
            
+//         }
+//         return false;
+//     }
+
+
+        public boolean containsDuplicate(int[]nums){
+            HashSet<Integer> mp = new HashSet<>();
+            for(int i=0;i<nums.length;i++){
+                if(mp.contains(nums[i])){
+                    return true;
+                }else{
+                    mp.add(nums[i]);
+                }
+            }
+            return false;
         }
-        return false;
-    }
-}
+ }
